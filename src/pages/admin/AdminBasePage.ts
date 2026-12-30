@@ -9,6 +9,7 @@ export abstract class AdminBasePage extends BasePage {
   readonly appName: Locator;
   readonly username: Locator;
   readonly logoutButton: Locator;
+  readonly activeMenu: Locator;
   readonly confirmDialog: ConfirmDialog;
 
   constructor(page: Page) {
@@ -18,6 +19,7 @@ export abstract class AdminBasePage extends BasePage {
     this.appName = page.locator('.navbar-brand');
     this.username = page.getByTestId('nav-username');
     this.logoutButton = page.getByTestId('nav-logout');
+    this.activeMenu = page.locator('#admin-menu a.active');
     this.confirmDialog = new ConfirmDialog(page);
   }
 

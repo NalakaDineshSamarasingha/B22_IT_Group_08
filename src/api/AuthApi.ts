@@ -3,7 +3,7 @@ import { ApiClient, ApiResult } from './ApiClient';
 export interface LoginData {
   token: string;
   expiresAt: string;
-  user: { username: string; fullName: string };
+  user: { id: number; username: string; fullName: string };
 }
 
 export class AuthApi {

@@ -32,6 +32,25 @@ export class TestData {
     return { indoorId, outdoorId, fernsId };
   }
 
+  /** Boston Fern (Indoor > Ferns), price 25.00, quantity 10. */
+  async bostonFern(): Promise<number> {
+    const { fernsId } = await this.basicCategories();
+    return this.plant('Boston Fern', fernsId, 25, 10);
+  }
+
+  /** Boston Fern (10, 25.00), Areca Palm (3, 40.00) and Aloe Vera (0, 12.50) in three sub-categories. */
+  async catalog() {
+    const { indoorId, outdoorId, fernsId } = await this.basicCategories();
+    const palmsId = await this.category('Palms', indoorId);
+    const cactusId = await this.category('Cactus', outdoorId);
+    return {
+      fernsId,
+      bostonId: await this.plant('Boston Fern', fernsId, 25, 10),
+      arecaId: await this.plant('Areca Palm', palmsId, 40, 3),
+      aloeId: await this.plant('Aloe Vera', cactusId, 12.5, 0),
+    };
+  }
+
   private async deleteAll(path: string, order?: (a: any, b: any) => number): Promise<void> {
     const rows: any[] = [];
     for (let page = 1, last = false; !last; page++) {

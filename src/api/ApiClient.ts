@@ -19,11 +19,15 @@ export type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export class ApiClient {
   constructor(private readonly request: APIRequestContext, private readonly token?: string) {}
 
+  /** `data` is an object, or a string that is already JSON (to control how a number is written). */
   async send<T = any>(method: Method, path: string, data?: unknown): Promise<ApiResult<T>> {
     const response = await this.request.fetch(path, {
       method,
       data,
-      headers: this.token ? { Authorization: `Bearer ${this.token}` } : {},
+      headers: {
+        ...(data === undefined ? {} : { 'Content-Type': 'application/json' }),
+        ...(this.token ? { Authorization: `Bearer ${this.token}` } : {}),
+      },
     });
     return { status: response.status(), body: await response.json() };
   }
