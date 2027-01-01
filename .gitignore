@@ -1,6 +1,15 @@
+target/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+*.jar
+.env
+
+# left over from the old Playwright version
 node_modules/
 test-results/
 playwright-report/
-.env
-*.jar
-.DS_Store
